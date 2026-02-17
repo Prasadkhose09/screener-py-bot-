@@ -1,0 +1,24 @@
+Testing: https://api.bseindia.com/BseIndiaAPI/api/TabResults/w?scripcode=500325&tabtype=RESULTS
+Status: 200
+Body: "{\"col1\":\"(in Cr.)\",\"col2\":\"\",\"col3\":\"Dec-25\",\"col4\":\"FY24-25\",\"resultinCr\":[{\"title\":\"Revenue\",\"v1\":\"3,77,720.00\",\"v2\":\"1,25,741.00\",\"v3\":\"5,32,792.00\"},{\"title\":\"Net Profit\",\"v1\":\"36,429.00\",\"v2\":\"9,396.00\",\"v3\":\"35,262.00\"},{\"title\":\"EPS\",\"v1\":\"26.92\",\"v2\":\"6.94\",\"v3\":\"26.06\"},{\"title\":\"Cash EPS\",\"v1\":\"36.55\",\"v2\":\"10.22\",\"v3\":\"39.35\"},{\"title\":\"OPM %\",\"v1\":\"16.62\",\"v2\":\"14.56\",\"v3\":\"13.92\"},{\"title\":\"NPM %\",\"v1\":\"9.64\",\"v2\":\"7.47\",\"v3\":\"6.62\"}],\"resultinM\":[{\"title\":\"Revenue\",\"v1\":\"37,77,200.00\",\"v2\":\"12,57,410.00\",\"v3\":\"53,27,920.00\"},{\"title\":\"Net Profit\",\"v1\":\"3,64,290.00\",\"v2\":\"93,960.00\",\"v3\":\"3,52,620.00\"},{\"title\":\"EPS\",\"v1\":\"26.92\",\"v2\":\"6.94\",\"v3\":\"26.06\"},{\"title\":\"Cash EPS\",\"v1\":\"36.55\",\"v2\":\"10.22\",\"v3\":\"39.35\"},{\"title\":\"P/E\",\"v1\":\"--\",\"v2\":\"40.80\",\"v3\":\"--\"},{\"title\":\"OPM %\",\"v1\":\"16.62\",\"v2\":\"14.56\",\"v3\":\"13.92\"},{\"title\":\"NPM %\",\"v1\":\"9.64\",\"v2\":\"7.47\",\"v3\":\"6.62\"}],\"resultinS\":[{\"FY\":\"FY24-25\",\"LQ\":\"Dec-25\",\"SQ\":\"Sep-25\",\"LFY\":\"https://www.bseindia.com/corporates/results.aspx?Code=500325&Company=Reliance-Industries-Ltd&qtr=125.50&RType=\",\"LLQ\":\"https://www.bseindia.com/corporates/results.aspx?Code=500325&Company=Reliance-Industries-Ltd&qtr=128.00&RType=\",\"LSQ\":\"https://www.bseindia.com/corporates/results.aspx?Code=500325&Company=Reliance-Industries-Ltd&qtr=127.00&RType=\"}]}"
+--------------------------------------------------
+Testing: https://api.bseindia.com/BseIndiaAPI/api/TabResults/w?scripcode=500325&tabtype=QUARTERLY
+Status: 200
+Body: ""
+--------------------------------------------------
+Testing: https://api.bseindia.com/BseIndiaAPI/api/TabResults/w?scripcode=500325&tabtype=ANNUAL
+Status: 200
+Body: ""
+--------------------------------------------------
+Testing: https://api.bseindia.com/BseIndiaAPI/api/TabResults/w?scripcode=500325&tabtype=BALANCESHEET
+Status: 200
+Body: ""
+--------------------------------------------------
+Testing: https://api.bseindia.com/BseIndiaAPI/api/TabResults/w?scripcode=500325&tabtype=SHAREHOLDING
+Status: 200
+Body: ""
+--------------------------------------------------
+Testing: https://api.bseindia.com/BseIndiaAPI/api/TabResults/w?scripcode=500325&tabtype=CORP_ACTION
+Status: 200
+Body: ""
+--------------------------------------------------

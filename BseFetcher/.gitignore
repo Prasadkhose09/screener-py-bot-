@@ -1,0 +1,7 @@
+target/
+*.log
+*.db
+*.xlsx
+.idea/
+.vscode/
+*.class

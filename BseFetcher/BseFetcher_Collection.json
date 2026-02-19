@@ -1,0 +1,115 @@
+{
+	"info": {
+		"_postman_id": "bse-fetcher-api-test-flow",
+		"name": "BseFetcher API Tests",
+		"description": "Collection for testing the stateless Screener.in scraper API.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Fetch Reliance (Successful)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/company/500325",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"company",
+						"500325"
+					]
+				},
+				"description": "Fetches data for Reliance Industries (Scrip Code: 500325). Expects 200 OK and full JSON."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Fetch TCS (Successful)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/company/532540",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"company",
+						"532540"
+					]
+				},
+				"description": "Fetches data for TCS. Expects 200 OK."
+			},
+			"response": []
+		},
+		{
+			"name": "3. Rate Limit Test (Rapid Fire)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// This test is designed to be run multiple times quickly to test rate limits/circuit breaker",
+							"pm.test(\"Status code is 200 or 503\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 503]);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/company/500325",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"company",
+						"500325"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4. Invalid Code (404/500 Check)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/company/000000",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"company",
+						"000000"
+					]
+				},
+				"description": "Tests handling of invalid scrip code. Expects 404 or 500 depending on Screener response."
+			},
+			"response": []
+		}
+	]
+}

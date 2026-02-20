@@ -1,11 +1,13 @@
 
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 from service import CompanyService
 from client import CompanyNotFoundException, ScreenerScrapingException
 import logging
 from datetime import datetime
 
 app = Flask(__name__)
+CORS(app)
 app.json.sort_keys = False
 service = CompanyService()
 

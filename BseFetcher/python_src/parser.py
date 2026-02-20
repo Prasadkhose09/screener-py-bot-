@@ -1,7 +1,7 @@
 
 from bs4 import BeautifulSoup
-from typing import List, Dict, Optional
-from models import CompanyResponse, Section
+from typing import List, Dict, Optional, Any
+from models import CompanyResponse
 
 class ScreenerParser:
     def parse(self, html: str) -> CompanyResponse:
@@ -51,7 +51,7 @@ class ScreenerParser:
 
             # Shareholding
             shareholding = self._parse_section(soup, "#shareholding table", "Shareholding Pattern", warnings)
-            if not shareholding or not shareholding.rows:
+            if not shareholding:
                  shareholding = self._parse_section(soup, "#investors table", "Shareholding Pattern", warnings)
             response.shareholdingPattern = shareholding
 
@@ -62,18 +62,26 @@ class ScreenerParser:
             # print(f"Error parsing HTML: {e}") # Debug
             raise Exception(f"Failed to parse Screener HTML: {str(e)}")
 
-    def _parse_section(self, soup: BeautifulSoup, selector: str, title: str, warnings: List[str]) -> Optional[Section]:
+    def _parse_section(self, soup: BeautifulSoup, selector: str, title: str, warnings: List[str]) -> List[Dict[str, Any]]:
         table = soup.select_one(selector)
         if not table:
             warnings.append(f"Section not found: {title}")
-            return Section(title=title, headers=[], rows=[])
+            return []
 
         headers = [th.text.strip() for th in table.select("thead th")]
+        
+        # Determine the key for the first column (Metric Name)
+        if headers:
+            if not headers[0]:
+                headers[0] = "Particulars"
         
         rows = []
         for tr in table.select("tbody tr"):
             row_data = [td.text.strip() for td in tr.select("td")]
             if row_data:
-                rows.append(row_data)
+                # Zip headers with row data to create a dictionary
+                # Use min length to avoid errors if structures mismatch slightly
+                row_dict = dict(zip(headers, row_data))
+                rows.append(row_dict)
 
-        return Section(title=title, headers=headers, rows=rows)
+        return rows

@@ -1,12 +1,6 @@
 
 from dataclasses import dataclass, field
-from typing import List, Dict, Optional
-
-@dataclass
-class Section:
-    title: str
-    headers: List[str]
-    rows: List[List[str]]
+from typing import List, Dict, Optional, Any
 
 @dataclass
 class CompanyResponse:
@@ -22,13 +16,13 @@ class CompanyResponse:
     roe: str = ""
     faceValue: str = ""
 
-    # Detailed sections
+    # Detailed sections - now lists of dictionaries
     ratios: Dict[str, str] = field(default_factory=dict)
-    quarterlyResults: Optional[Section] = None
-    profitLoss: Optional[Section] = None
-    balanceSheet: Optional[Section] = None
-    cashFlow: Optional[Section] = None
-    shareholdingPattern: Optional[Section] = None
+    quarterlyResults: List[Dict[str, Any]] = field(default_factory=list)
+    profitLoss: List[Dict[str, Any]] = field(default_factory=list)
+    balanceSheet: List[Dict[str, Any]] = field(default_factory=list)
+    cashFlow: List[Dict[str, Any]] = field(default_factory=list)
+    shareholdingPattern: List[Dict[str, Any]] = field(default_factory=list)
 
     parsingWarnings: List[str] = field(default_factory=list)
 
@@ -46,11 +40,11 @@ class CompanyResponse:
             "roce": self.roce,
             "roe": self.roe,
             "faceValue": self.faceValue,
-            "quarterlyResults": self.quarterlyResults.__dict__ if self.quarterlyResults else None,
-            "balanceSheet": self.balanceSheet.__dict__ if self.balanceSheet else None,
-            "cashFlow": self.cashFlow.__dict__ if self.cashFlow else None,
-            "profitLoss": self.profitLoss.__dict__ if self.profitLoss else None,
+            "quarterlyResults": self.quarterlyResults,
+            "balanceSheet": self.balanceSheet,
+            "cashFlow": self.cashFlow,
+            "profitLoss": self.profitLoss,
             "ratios": self.ratios,
-            "shareholdingPattern": self.shareholdingPattern.__dict__ if self.shareholdingPattern else None,
+            "shareholdingPattern": self.shareholdingPattern,
             "parsingWarnings": self.parsingWarnings
         }

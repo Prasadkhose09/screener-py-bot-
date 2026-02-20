@@ -7,9 +7,9 @@ def test_fetch():
     print("Testing CompanyService...")
     service = CompanyService()
     try:
-        # Test 1: Fetch Reliance
-        print("Fetching Reliance (500325)...")
-        response = service.get_company_data("500325")
+        # Test 1: Fetch Shakti Pumps
+        print("Fetching Shakti Pumps...")
+        response = service.get_company_data("Shakti Pumps")
         if response.companyName:
             print(f"Success! Fetched: {response.companyName}")
             print(f"Current Price: {response.currentPrice}")

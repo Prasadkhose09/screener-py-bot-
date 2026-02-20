@@ -1,0 +1,12 @@
+Testing CompanyService...
+Fetching Shakti Pumps...
+Success! Fetched: Shakti Pumps (India) Ltd
+Current Price: 562
+
+--- Verification of Flattened Structure ---
+Quarterly Results Type: <class 'list'>
+First Row Type: <class 'dict'>
+First Row Content: {'Particulars': 'Sales\xa0+', 'Dec 2022': '314', 'Mar 2023': '183', 'Jun 2023': '113', 'Sep 2023': '153', 'Dec 2023': '496', 'Mar 2024': '609', 'Jun 2024': '568', 'Sep 2024': '635', 'Dec 2024': '649', 'Mar 2025': '665', 'Jun 2025': '622', 'Sep 2025': '666', 'Dec 2025': '551'}
+
+Fetching Invalid Company (000000)...
+Success! Caught expected exception: No company found for query: 000000
